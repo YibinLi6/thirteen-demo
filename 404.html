@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#e2e1dc" />
+    <base href="/thirteen-demo/" />
+    <title>No page here · Thirteen</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <style>
+      @font-face {
+        font-family: Besley;
+        font-weight: 400 900;
+        src: url('assets/besley-latin-wght-normal-IX-hlgPH.woff2') format('woff2');
+      }
+      body {
+        margin: 0;
+        padding: 1.125rem max(1rem, 50vw - 23.75rem);
+        background: #e2e1dc;
+        color: #191816;
+        font:
+          400 1.0625rem / 1.5rem Besley,
+          'Iowan Old Style',
+          Georgia,
+          serif;
+      }
+      header {
+        font-size: 1.3125rem;
+        font-weight: 700;
+      }
+      main {
+        margin-top: 1.25rem;
+        padding: 1.5rem 2rem 2rem;
+        border: 1px solid #cfccc4;
+        background: #fbfaf7;
+      }
+      h1 {
+        margin: 0 0 1rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 2px solid;
+        font-size: 2rem;
+        line-height: 2.25rem;
+        letter-spacing: -0.018em;
+      }
+      p {
+        margin: 0 0 0.75rem;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 0.2em;
+        overflow-wrap: anywhere;
+      }
+      .home {
+        display: inline-block;
+        margin-top: 0.75rem;
+        padding: 0.625rem 1.5rem;
+        background: #191816;
+        color: #fbfaf7;
+        font-weight: 700;
+        text-decoration: none;
+      }
+      :focus-visible {
+        outline: 2px solid #191816;
+        outline-offset: 2px;
+      }
+    </style>
+    <meta name="robots" content="noindex, nofollow" />
+  </head>
+  <body>
+    <header>Thirteen</header>
+    <main>
+      <h1>There is no page at this address.</h1>
+      <p>Perhaps a part of the link was lost. The sheets you wrote are still in your browser.</p>
+      <p id="meant" hidden>Did you mean <a></a>?</p>
+      <a class="home" href="./">Open Thirteen</a>
+    </main>
+    <script>
+      const folder = new URL(document.baseURI)
+      const rest = location.pathname.slice(folder.pathname.length)
+      if (
+        location.pathname.startsWith(folder.pathname) &&
+        /^[a-z]+(\/[a-z0-9-]+)*\/?$/.test(rest)
+      ) {
+        const link = document.querySelector('#meant a')
+        link.href = `${folder}#/${rest}`
+        link.textContent = link.href
+        link.parentElement.hidden = false
+      }
+    </script>
+  </body>
+</html>

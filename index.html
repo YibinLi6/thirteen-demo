@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" translate="no">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="google" content="notranslate" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#e2e1dc" />
+    <title>Thirteen: a draft sheet that finds its own holes</title>
+    <meta
+      name="description"
+      content="Test a League of Legends draft sheet against the next opponent, and repair it between two games."
+    />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="license" href="./licences.txt" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Thirteen" />
+    <meta property="og:title" content="A draft sheet that finds its own holes" />
+    <meta
+      property="og:description"
+      content="A thousand drafts off a coach’s sheet against the next opponent, which role runs out of champions, and how to repair it in the thirteen minutes between two games."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>html{color:#191816;background:#e2e1dc}.before-the-program{margin:1.5rem;font:400 1.0625rem/1.5rem Iowan Old Style,Georgia,serif}#opening i{opacity:0;width:1px;height:1px;font-family:serif;position:absolute;overflow:hidden}#opening i:before{content:"......................................................................" "......................................................................" "......................................................................"}html:not(.is-slow) #opening,.is-broken #opening,html:not(.is-very-slow) #opening span,html:not(.is-broken) #broken{display:none}</style>
+    <script>
+      const root = document.documentElement
+      const after = (time, name) =>
+        window.setTimeout(() => root.classList.add(name), time - performance.now())
+      after(1000, 'is-slow')
+      after(10000, 'is-very-slow')
+      window.addEventListener(
+        'error',
+        ({ target }) => {
+          if (target.localName === 'script' || target.rel === 'stylesheet')
+            root.classList.add('is-broken')
+        },
+        true,
+      )
+    </script>
+    <script type="module" crossorigin src="./assets/index-C6_YNJQG.js"></script>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/archivo-narrow-latin-wght-normal-B-Ghsc5j.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/besley-latin-wght-italic-CVKtkS9L.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/besley-latin-wght-normal-IX-hlgPH.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="./assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2" crossorigin>
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <meta property="og:url" content="https://yibinli6.github.io/thirteen-demo/" />
+    <meta property="og:image" content="https://yibinli6.github.io/thirteen-demo/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A hundred simulated drafts as small squares. In the red ones a role runs out of champions." />
+  </head>
+  <body>
+    <p id="broken" class="running before-the-program" role="alert">
+      Only a part of this arrived. Your sheets are safe.
+      <button type="button" class="quiet-button" onclick="window.location.reload()">
+        Load the page again
+      </button>
+    </p>
+    <div id="root"></div>
+    <p id="opening" class="running before-the-program" role="status">
+      Opening the page.
+      <i aria-hidden="true"></i>
+      <span>
+        This takes long. Perhaps the network is gone.
+        <button type="button" class="quiet-button" onclick="window.location.reload()">
+          Load the page again
+        </button>
+      </span>
+    </p>
+    <noscript>
+      Thirteen plays its drafts in your browser and needs JavaScript for that. Thirteen isn’t
+      endorsed by Riot Games. Match data by GRID.
+    </noscript>
+    <link rel="stylesheet" crossorigin href="./assets/index-C94lWWX9.css">
+  </body>
+</html>
